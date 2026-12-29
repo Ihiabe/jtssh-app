@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>John-Theresa Spiritan Specialist Hospital – Management Demo</title>
+<meta name="claude:search" content="Demo hospital management app for a specialist hospital in Uvuru Agada, Nigeria. Staff sign in by role (doctor, nurse, pharmacist, cashier, admin), then manage patients, appointments, lab and radiology orders, billing, pharmacy stock and ward beds. Prints invoices and discharge summaries. Green and gold, works on phones. Also called a hospital information system or HMS.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#1f5130;--g2:#2d6a3e;--gold:#b59a4a;--bg:#f6f5ef;--card:#fff;--ink:#1d2a22;--mut:#66726b;--line:#e2e0d3;--warn:#b3412f;--ok:#2d6a3e;--warnbg:#f8e6e1;--okbg:#e3f0e6;--gbg:#f3edd6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--g:#7fc08f;--g2:#4f9a62;--gold:#d3b865;--bg:#121a15;--card:#1a2520;--ink:#e8ede9;--mut:#9aa8a0;--line:#2b3932;--warn:#ec8a78;--ok:#7fc08f;--warnbg:#3a211c;--okbg:#1d3326;--gbg:#2e2b1a}}
+:root[data-theme="dark"]{color-scheme:dark;--g:#7fc08f;--g2:#4f9a62;--gold:#d3b865;--bg:#121a15;--card:#1a2520;--ink:#e8ede9;--mut:#9aa8a0;--line:#2b3932;--warn:#ec8a78;--ok:#7fc08f;--warnbg:#3a211c;--okbg:#1d3326;--gbg:#2e2b1a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Montserrat,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--g);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--gold)}
+:root[data-theme="dark"] header,:root:not([data-theme="light"]) header{color:#fff}
+.mark{width:42px;height:42px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font-weight:700;font-size:11px;letter-spacing:.5px;background:#fff;color:#1f5130;flex:none}
+header h1{font-size:15px;margin:0;font-weight:700;line-height:1.2}
+header small{display:block;font-weight:500;opacity:.85;font-size:11px;letter-spacing:.12em}
+.demo{margin-left:auto;font-size:11px;background:var(--gold);color:#1d2a22;padding:3px 8px;border-radius:99px;font-weight:600;white-space:nowrap}
+.wrap{display:flex;min-height:calc(100vh - 70px)}
+nav{width:190px;flex:none;border-right:1px solid var(--line);padding:12px 8px;background:var(--card)}
+nav button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);font:inherit;font-weight:500;padding:10px 12px;border-radius:8px;cursor:pointer}
+nav button.on{background:var(--g);color:#fff;font-weight:600}
+:root[data-theme="dark"] nav button.on{color:#10201a}
+main{flex:1;min-width:0;padding:18px;max-width:980px}
+h2{font-size:20px;margin:0 0 14px}
+h3{font-size:15px;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+.stat b{display:block;font-size:26px;color:var(--g);line-height:1.1}
+.stat span{color:var(--mut);font-size:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{text-align:left;color:var(--mut);font-weight:600;font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;align-items:end}
+.form label{font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:3px;font-weight:500}
+.btn{border:0;background:var(--g);color:#fff;font:inherit;font-weight:600;font-size:13px;padding:9px 14px;border-radius:8px;cursor:pointer}
+:root[data-theme="dark"] .btn{color:#10201a}
+.btn.sm{padding:5px 10px;font-size:12px}
+.btn.ghost{background:none;color:var(--g);border:1px solid var(--g)}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--gbg);color:var(--ink)}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.bad{background:var(--warnbg);color:var(--warn)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:4px 0 10px}
+.bar i{display:block;height:100%;background:var(--g2)}.bar i.hi{background:var(--warn)}
+.beds{display:flex;flex-wrap:wrap;gap:6px}
+.bed{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--okbg);color:var(--ok);font:inherit;font-weight:600;font-size:12px;cursor:pointer}
+.bed.occ{background:var(--g);color:#fff;border-color:var(--g)}
+:root[data-theme="dark"] .bed.occ{color:#10201a}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.mut{color:var(--mut);font-size:12.5px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--g);color:#fff;padding:9px 16px;border-radius:99px;font-size:13px;font-weight:600;z-index:20}
+@media (max-width:720px){
+.wrap{display:block}
+nav{position:fixed;bottom:0;left:0;right:0;width:auto;display:flex;border-right:0;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:10;overflow-x:auto}
+nav button{text-align:center;padding:8px 10px;font-size:12px;white-space:nowrap}
+main{padding:14px 12px 90px}
+header h1{font-size:13px}
+.demo{display:none}
+}
+nav:empty{display:none}
+.who{margin-left:8px;font-size:12px;display:flex;align-items:center;gap:8px;text-align:right;line-height:1.2}
+.out{border:1px solid rgba(255,255,255,.7);background:none;color:#fff;border-radius:99px;padding:3px 10px;font:inherit;font-size:11px;cursor:pointer}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) header{background:#1f5130}}
+:root[data-theme="dark"] header{background:#1f5130}
+.login{max-width:520px;margin:20px auto}
+.acct{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:8px;cursor:pointer}
+.acct:hover{border-color:var(--gold)}
+.docbg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:30;overflow:auto;padding:16px}
+.paper{background:#fff;color:#1d2a22;max-width:680px;margin:0 auto;border-radius:8px;padding:22px;border-top:4px solid #b59a4a}
+.paper .mut{color:#66726b}.paper .row{border-color:#e2e0d3}.paper .btn.ghost{color:#1f5130;border-color:#1f5130}
+.dh{display:flex;gap:12px;align-items:center;border-bottom:2px solid #1f5130;padding-bottom:12px;margin-bottom:14px}
+.docbar{text-align:right;margin-bottom:8px}
+@media (max-width:720px){.who{margin-left:auto}}
+@media print{header,.wrap,.noprint,.toast{display:none!important}.docbg{position:static;background:none;padding:0;overflow:visible}.paper{max-width:none;padding:0;border-radius:0}}
+</style>
+</head>
+<body>
+<header>
+<div class="mark">JT SSH</div>
+<h1>John-Theresa Spiritan Specialist Hospital<small>UVURU AGADA</small></h1>
+<span class="demo">Demo · sample data</span><span id="who" class="who"></span>
+</header>
+<div class="wrap">
+<nav id="nav"></nav>
+<main id="main"></main>
+</div>
+<div id="doc"></div>
+<div id="toast" class="toast" style="display:none"></div>
+<script>
+var TODAY="2026-12-05";
+var S={
+tab:"Dashboard",q:"",
+patients:[
+{id:"P-1001",name:"Chinedu Okafor",age:46,sex:"M",phone:"0803 555 0142",ward:"Male Ward",note:"Hypertension review"},
+{id:"P-1002",name:"Ngozi Eze",age:29,sex:"F",phone:"0812 555 0178",ward:"Maternity",note:"Antenatal, 34 weeks"},
+{id:"P-1003",name:"Emeka Nwosu",age:8,sex:"M",phone:"0706 555 0119",ward:"Paediatrics",note:"Malaria, on treatment"},
+{id:"P-1004",name:"Blessing Uche",age:61,sex:"F",phone:"0909 555 0134",ward:"Outpatient",note:"Diabetes follow-up"},
+{id:"P-1005",name:"Ifeanyi Obi",age:35,sex:"M",phone:"0815 555 0126",ward:"Male Ward",note:"Post-surgery recovery"},
+{id:"P-1006",name:"Adaeze Okoro",age:23,sex:"F",phone:"0802 555 0155",ward:"Outpatient",note:"General checkup"}],
+doctors:[
+{n:"Dr. Amaka Eze",d:"Obstetrics & Gynaecology"},{n:"Dr. Peter Okeke",d:"Internal Medicine"},
+{n:"Dr. Grace Nnadi",d:"Paediatrics"},{n:"Dr. Samuel Ibe",d:"General Surgery"}],
+appts:[
+{id:1,p:"Ngozi Eze",d:"Dr. Amaka Eze",date:"2026-12-05",t:"09:00",s:"Completed"},
+{id:2,p:"Blessing Uche",d:"Dr. Peter Okeke",date:"2026-12-05",t:"10:30",s:"Checked in"},
+{id:3,p:"Adaeze Okoro",d:"Dr. Peter Okeke",date:"2026-12-05",t:"11:15",s:"Scheduled"},
+{id:4,p:"Emeka Nwosu",d:"Dr. Grace Nnadi",date:"2026-12-05",t:"14:00",s:"Scheduled"},
+{id:5,p:"Chinedu Okafor",d:"Dr. Peter Okeke",date:"2026-12-08",t:"09:30",s:"Scheduled"}],
+services:{"Consultation":5000,"Lab tests":12000,"X-ray":15000,"Ward stay (per night)":10000,"Surgery review":35000},
+bills:[
+{id:"INV-201",p:"Ngozi Eze",svc:"Consultation",amt:5000,paid:true},
+{id:"INV-202",p:"Chinedu Okafor",svc:"Lab tests",amt:12000,paid:false},
+{id:"INV-203",p:"Ifeanyi Obi",svc:"Ward stay (per night)",amt:30000,paid:false},
+{id:"INV-204",p:"Blessing Uche",svc:"Consultation",amt:5000,paid:true}],
+drugs:[
+{n:"Paracetamol 500mg",q:420,min:100},{n:"Artemether/Lumefantrine",q:85,min:80},
+{n:"Amoxicillin 500mg",q:60,min:100},{n:"Metformin 500mg",q:210,min:100},
+{n:"Amlodipine 5mg",q:150,min:80},{n:"ORS sachets",q:35,min:50}],
+wards:[
+{n:"Male Ward",cap:10,occ:[1,2,4,5,7]},{n:"Female Ward",cap:10,occ:[2,3,8]},
+{n:"Maternity",cap:8,occ:[1,3,4]},{n:"Paediatrics",cap:8,occ:[2,5]}],
+labs:[
+{id:"LAB-301",p:"Emeka Nwosu",test:"Malaria parasite test",type:"Lab",by:"Dr. Grace Nnadi",pr:"Urgent",s:"Result ready",res:"Positive (++). Artemether/lumefantrine started."},
+{id:"LAB-302",p:"Chinedu Okafor",test:"Full blood count",type:"Lab",by:"Dr. Peter Okeke",pr:"Routine",s:"Ordered",res:""},
+{id:"LAB-303",p:"Ngozi Eze",test:"Obstetric scan",type:"Radiology",by:"Dr. Amaka Eze",pr:"Routine",s:"Result ready",res:"Single live fetus, cephalic, normal fluid volume."}]
+};
+var TABS=["Dashboard","Patients","Appointments","Lab","Billing","Pharmacy","Wards","Staff"];
+var USERS=[
+{n:"Dr. Peter Okeke",r:"Doctor",t:["Dashboard","Patients","Appointments","Lab","Staff"]},
+{n:"Nurse Chioma Obi",r:"Nurse",t:["Dashboard","Patients","Appointments","Lab","Wards"]},
+{n:"Pharm. Ada Nwafor",r:"Pharmacist",t:["Dashboard","Patients","Pharmacy"]},
+{n:"Mr. Tobe Agu",r:"Cashier",t:["Dashboard","Patients","Billing"]},
+{n:"Sr. Mary Admin",r:"Admin",t:TABS}];
+var ME=null,DK=["patients","appts","bills","drugs","wards","labs"],INIT={};
+DK.forEach(function(k){INIT[k]=JSON.stringify(S[k])});
+var LT={"Full blood count":"Lab","Malaria parasite test":"Lab","Blood glucose":"Lab","Urinalysis":"Lab","Chest X-ray":"Radiology","Abdominal ultrasound":"Radiology","Obstetric scan":"Radiology"};
+function save(){try{var o={};DK.forEach(function(k){o[k]=S[k]});localStorage.setItem("jtssh-demo",JSON.stringify(o))}catch(e){}}
+function load(){try{var o=JSON.parse(localStorage.getItem("jtssh-demo")||"null");if(o)DK.forEach(function(k){if(o[k])S[k]=o[k]})}catch(e){}}
+function resetData(){DK.forEach(function(k){S[k]=JSON.parse(INIT[k])});save();toast("Demo data reset");render()}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function naira(n){return "₦"+Number(n).toLocaleString("en-NG")}
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display="none"},2000)}
+function go(t){S.tab=t;S.q="";render()}
+function pOpts(){return S.patients.map(function(p){return "<option>"+esc(p.name)+"</option>"}).join("")}
+function val(id){return document.getElementById(id).value.trim()}
+
+function dash(){
+var today=S.appts.filter(function(a){return a.date===TODAY});
+var beds=0,occ=0;S.wards.forEach(function(w){beds+=w.cap;occ+=w.occ.length});
+var owed=S.bills.filter(function(b){return !b.paid}).reduce(function(a,b){return a+b.amt},0);
+var low=S.drugs.filter(function(d){return d.q<d.min});
+var h='<h2>Today at the hospital</h2><div class="grid">'
++st(S.patients.length,"Registered patients")+st(today.length,"Appointments today")
++st(Math.round(occ/beds*100)+"%","Bed occupancy ("+occ+"/"+beds+")")+st(naira(owed),"Unpaid invoices")+'</div><div class="two">';
+h+='<div class="card"><h3>Ward occupancy</h3>'+S.wards.map(function(w){var p=Math.round(w.occ.length/w.cap*100);return '<div class="row" style="border:0;padding:0"><span>'+w.n+'</span><span class="mut">'+w.occ.length+'/'+w.cap+'</span></div><div class="bar"><i class="'+(p>=80?"hi":"")+'" style="width:'+p+'%"></i></div>'}).join("")+'</div>';
+h+='<div class="card"><h3>Today’s appointments</h3>'+today.map(function(a){return '<div class="row"><span>'+a.t+' · '+esc(a.p)+'<br><span class="mut">'+esc(a.d)+'</span></span><span class="tag '+(a.s==="Completed"?"ok":"")+'">'+a.s+'</span></div>'}).join("")+'</div>';
+h+='<div class="card"><h3>Low stock</h3>'+(low.length?low.map(function(d){return '<div class="row"><span>'+d.n+'</span><span class="tag bad">'+d.q+' left</span></div>'}).join(""):'<span class="mut">All items are above minimum levels.</span>')+'</div></div>';
+h+='<p class="mut">Changes are saved in this browser. '+(ME.r==="Admin"?'<button class="btn sm ghost" onclick="resetData()">Reset demo data</button>':'')+'</p>';return h}
+function st(v,l){return '<div class="card stat" style="margin:0"><b>'+v+'</b><span>'+l+'</span></div>'}
+
+function pats(){
+var q=S.q.toLowerCase();
+var list=S.patients.filter(function(p){return !q||(p.name+p.id+p.phone).toLowerCase().indexOf(q)>-1});
+return '<h2>Patients</h2><div class="card"><h3>Register a patient</h3><div class="form">'
++'<label>Full name<input id="n"></label><label>Age<input id="a" type="number" min="0" max="120"></label>'
++'<label>Sex<select id="x"><option>F</option><option>M</option></select></label><label>Phone<input id="ph"></label>'
++'<label>Ward<select id="w"><option>Outpatient</option>'+S.wards.map(function(w){return "<option>"+w.n+"</option>"}).join("")+'</select></label>'
++'<label>Notes<input id="nt"></label><button class="btn" onclick="addP()">Register patient</button></div></div>'
++'<div class="card"><input id="q" placeholder="Search by name, ID or phone" value="'+esc(S.q)+'" oninput="S.q=this.value;keep()" style="width:100%;margin-bottom:10px">'
++'<div class="tw"><table><tr><th>ID</th><th>Name</th><th>Age/Sex</th><th>Phone</th><th>Location</th><th>Notes</th><th></th></tr>'
++(list.length?list.map(function(p){return '<tr><td>'+p.id+'</td><td><b>'+esc(p.name)+'</b></td><td>'+p.age+' / '+p.sex+'</td><td>'+esc(p.phone)+'</td><td><span class="tag">'+esc(p.ward)+'</span></td><td class="mut">'+esc(p.note)+'</td><td><button class="btn sm ghost" onclick="showDis(\''+p.id+'\')">Discharge summary</button></td></tr>'}).join(""):'<tr><td colspan="7" class="mut">No patients match your search.</td></tr>')
++'</table></div></div>'}
+function keep(){var pos=document.getElementById("q").selectionStart;render();var e=document.getElementById("q");e.focus();e.setSelectionRange(pos,pos)}
+function addP(){
+var n=val("n");if(!n){toast("Enter the patient’s name");return}
+var id="P-"+(1001+S.patients.length);
+S.patients.push({id:id,name:n,age:val("a")||"–",sex:val("x"),phone:val("ph")||"–",ward:val("w"),note:val("nt")||"–"});
+toast(n+" registered as "+id);render()}
+
+function apps(){
+var next={"Scheduled":"Check in","Checked in":"Complete","Completed":null};
+return '<h2>Appointments</h2><div class="card"><h3>Book an appointment</h3><div class="form">'
++'<label>Patient<select id="ap">'+pOpts()+'</select></label>'
++'<label>Doctor<select id="ad">'+S.doctors.map(function(d){return "<option>"+d.n+"</option>"}).join("")+'</select></label>'
++'<label>Date<input id="adt" type="date" value="'+TODAY+'"></label><label>Time<input id="at" type="time" value="09:00"></label>'
++'<button class="btn" onclick="addA()">Book appointment</button></div></div>'
++'<div class="card tw"><table><tr><th>Date</th><th>Time</th><th>Patient</th><th>Doctor</th><th>Status</th><th></th></tr>'
++S.appts.slice().sort(function(a,b){return (a.date+a.t)<(b.date+b.t)?-1:1}).map(function(a){
+return '<tr><td>'+a.date+'</td><td>'+a.t+'</td><td><b>'+esc(a.p)+'</b></td><td>'+esc(a.d)+'</td><td><span class="tag '+(a.s==="Completed"?"ok":"")+'">'+a.s+'</span></td><td>'+(next[a.s]?'<button class="btn sm" onclick="adv('+a.id+')">'+next[a.s]+'</button>':'')+'</td></tr>'}).join("")+'</table></div>'}
+function addA(){
+S.appts.push({id:Date.now(),p:val("ap"),d:val("ad"),date:val("adt")||TODAY,t:val("at")||"09:00",s:"Scheduled"});
+toast("Appointment booked");render()}
+function adv(id){S.appts.forEach(function(a){if(a.id===id)a.s=a.s==="Scheduled"?"Checked in":"Completed"});render()}
+
+function bill(){
+var tot=S.bills.reduce(function(a,b){return a+b.amt},0),paid=S.bills.filter(function(b){return b.paid}).reduce(function(a,b){return a+b.amt},0);
+return '<h2>Billing</h2><div class="grid">'+st(naira(tot),"Total invoiced")+st(naira(paid),"Collected")+st(naira(tot-paid),"Outstanding")+'</div>'
++'<div class="card"><h3>Create an invoice</h3><div class="form"><label>Patient<select id="bp">'+pOpts()+'</select></label>'
++'<label>Service<select id="bs">'+Object.keys(S.services).map(function(k){return "<option value=\""+k+"\">"+k+" – "+naira(S.services[k])+"</option>"}).join("")+'</select></label>'
++'<label>Quantity<input id="bq" type="number" min="1" value="1"></label><button class="btn" onclick="addB()">Create invoice</button></div></div>'
++'<div class="card tw"><table><tr><th>Invoice</th><th>Patient</th><th>Service</th><th>Amount</th><th>Status</th><th></th></tr>'
++S.bills.map(function(b){return '<tr><td>'+b.id+'</td><td><b>'+esc(b.p)+'</b></td><td>'+esc(b.svc)+'</td><td>'+naira(b.amt)+'</td><td><span class="tag '+(b.paid?"ok":"bad")+'">'+(b.paid?"Paid":"Unpaid")+'</span></td><td style="white-space:nowrap"><button class="btn sm ghost" onclick="showInv(\''+b.id+'\')">View invoice</button> '+(b.paid?'':'<button class="btn sm" onclick="pay(\''+b.id+'\')">Record payment</button>')+'</td></tr>'}).join("")+'</table></div>'}
+function addB(){
+var s=val("bs"),q=Math.max(1,parseInt(val("bq"))||1);
+S.bills.push({id:"INV-"+(201+S.bills.length),p:val("bp"),svc:s+(q>1?" ×"+q:""),amt:S.services[s]*q,paid:false});
+toast("Invoice created");render()}
+function pay(id){S.bills.forEach(function(b){if(b.id===id)b.paid=true});toast("Payment recorded");render()}
+
+function pharm(){
+return '<h2>Pharmacy</h2><div class="card tw"><table><tr><th>Drug</th><th>In stock</th><th>Minimum</th><th>Status</th><th></th></tr>'
++S.drugs.map(function(d,i){var low=d.q<d.min;return '<tr><td><b>'+d.n+'</b></td><td>'+d.q+'</td><td>'+d.min+'</td><td><span class="tag '+(low?"bad":"ok")+'">'+(low?"Reorder":"OK")+'</span></td><td style="white-space:nowrap"><button class="btn sm ghost" onclick="stock('+i+',-10)">Dispense 10</button> <button class="btn sm" onclick="stock('+i+',50)">Restock 50</button></td></tr>'}).join("")+'</table></div>'}
+function stock(i,n){S.drugs[i].q=Math.max(0,S.drugs[i].q+n);render()}
+
+function wards(){
+return '<h2>Wards and beds</h2><p class="mut">Tap a bed to admit or discharge.</p>'+S.wards.map(function(w,wi){
+var b="";for(var i=1;i<=w.cap;i++){var o=w.occ.indexOf(i)>-1;b+='<button class="bed '+(o?"occ":"")+'" aria-label="Bed '+i+(o?" occupied":" free")+'" onclick="bed('+wi+','+i+')">'+i+'</button>'}
+return '<div class="card"><div class="row" style="border:0"><h3 style="margin:0">'+w.n+'</h3><span class="mut">'+w.occ.length+' occupied · '+(w.cap-w.occ.length)+' free</span></div><div class="beds">'+b+'</div></div>'}).join("")}
+function bed(wi,i){var o=S.wards[wi].occ,k=o.indexOf(i);if(k>-1){o.splice(k,1);toast("Bed "+i+" discharged")}else{o.push(i);toast("Bed "+i+" admitted")}render()}
+
+function staff(){
+return '<h2>Medical staff</h2><div class="two">'+S.doctors.map(function(d){
+var n=S.appts.filter(function(a){return a.d===d.n&&a.date===TODAY}).length;
+return '<div class="card" style="margin:0"><h3>'+d.n+'</h3><div class="mut">'+d.d+'</div><p style="margin:10px 0 0"><span class="tag">'+n+' appointment'+(n===1?"":"s")+' today</span></p></div>'}).join("")+'</div>'}
+
+function render(){
+if(!ME){loginView();return}
+save();
+if(ME.t.indexOf(S.tab)<0)S.tab="Dashboard";
+document.getElementById("who").innerHTML=esc(ME.n)+' · '+ME.r+' <button class="out" onclick="signOut()">Sign out</button>';
+document.getElementById("nav").innerHTML=ME.t.map(function(t){return '<button class="'+(t===S.tab?"on":"")+'" onclick="go(\''+t+'\')">'+t+'</button>'}).join("");
+var v={Dashboard:dash,Patients:pats,Appointments:apps,Billing:bill,Pharmacy:pharm,Wards:wards,Staff:staff,Lab:labv}[S.tab];
+document.getElementById("main").innerHTML=v();
+}
+function loginView(){
+document.getElementById("nav").innerHTML="";document.getElementById("who").innerHTML="";
+document.getElementById("main").innerHTML='<div class="card login"><h2>Staff sign in</h2><p class="mut">Choose a demo account. Each role sees only the modules it needs. This demo has no passwords.</p>'+USERS.map(function(u,i){return '<button class="acct" onclick="signIn('+i+')"><b>'+u.n+' · '+u.r+'</b><span class="mut">Access: '+u.t.join(", ")+'</span></button>'}).join("")+'</div>'}
+function signIn(i){ME=USERS[i];S.tab="Dashboard";toast("Signed in as "+ME.r);render()}
+function signOut(){ME=null;closeDoc();render()}
+
+function labv(){
+return '<h2>Lab and radiology</h2><div class="card"><h3>Order a test</h3><div class="form"><label>Patient<select id="lp">'+pOpts()+'</select></label>'
++'<label>Test<select id="lt">'+Object.keys(LT).map(function(k){return '<option value="'+k+'">'+k+' – '+LT[k]+'</option>'}).join("")+'</select></label>'
++'<label>Priority<select id="lpr"><option>Routine</option><option>Urgent</option></select></label><button class="btn" onclick="addL()">Order test</button></div></div>'
++'<div class="card tw"><table><tr><th>Order</th><th>Patient</th><th>Test</th><th>Status</th><th>Result</th></tr>'
++S.labs.map(function(l){return '<tr><td>'+l.id+'</td><td><b>'+esc(l.p)+'</b></td><td>'+esc(l.test)+'<br><span class="mut">'+l.type+' · '+l.pr+' · '+esc(l.by)+'</span></td><td><span class="tag '+(l.s==="Ordered"?"":"ok")+'">'+l.s+'</span></td><td>'+(l.s==="Ordered"?'<input id="r'+l.id+'" placeholder="Enter result"> <button class="btn sm" onclick="saveR(\''+l.id+'\')">Save result</button>':esc(l.res))+'</td></tr>'}).join("")+'</table></div>'}
+function addL(){var t=val("lt");S.labs.push({id:"LAB-"+(301+S.labs.length),p:val("lp"),test:t,type:LT[t],by:ME.n,pr:val("lpr"),s:"Ordered",res:""});toast(t+" ordered");render()}
+function saveR(id){var v=val("r"+id);if(!v){toast("Enter a result first");return}S.labs.forEach(function(l){if(l.id===id){l.res=v;l.s="Result ready"}});toast("Result saved");render()}
+
+function rw(a,b){return '<div class="row"><span class="mut">'+a+'</span><b style="text-align:right">'+b+'</b></div>'}
+function docHtml(inner){document.getElementById("doc").innerHTML='<div class="docbg"><div class="paper"><div class="noprint docbar"><button class="btn sm ghost" onclick="closeDoc()">Close</button></div><div class="dh"><div class="mark">JT SSH</div><div><b>John-Theresa Spiritan Specialist Hospital</b><br><span class="mut">Uvuru Agada, Uzo-Uwani LGA, Enugu State · 0816 883 6969</span></div></div>'+inner+'<p class="mut" style="margin-top:24px">Demo document with sample data.<span class="noprint"> To print or save as PDF, use your browser’s print option (on the shared claude.ai page, use Export → PDF).</span></p></div></div>'}
+function closeDoc(){document.getElementById("doc").innerHTML=""}
+function showInv(id){var b=S.bills.filter(function(x){return x.id===id})[0];
+docHtml('<h2>Invoice '+b.id+'</h2>'+rw("Patient",esc(b.p))+rw("Date",TODAY)+rw("Service",esc(b.svc))+rw("Total",naira(b.amt))+rw("Status",b.paid?"Paid":"Unpaid"))}
+function showDis(id){var p=S.patients.filter(function(x){return x.id===id})[0];
+var ap=S.appts.filter(function(a){return a.p===p.name}),lb=S.labs.filter(function(l){return l.p===p.name}),bl=S.bills.filter(function(b){return b.p===p.name});
+var owed=bl.filter(function(b){return !b.paid}).reduce(function(a,b){return a+b.amt},0);
+docHtml('<h2>Discharge summary</h2>'+rw("Patient",esc(p.name))+rw("Patient ID",p.id)+rw("Age / sex",p.age+" / "+p.sex)+rw("Phone",esc(p.phone))+rw("Ward",esc(p.ward))+rw("Clinical notes",esc(p.note))
++'<h3 style="margin-top:16px">Appointments</h3>'+(ap.length?ap.map(function(a){return rw(a.date+" "+a.t,esc(a.d)+" · "+a.s)}).join(""):'<p class="mut">None on record.</p>')
++'<h3 style="margin-top:16px">Investigations</h3>'+(lb.length?lb.map(function(l){return rw(esc(l.test),esc(l.res||"Awaiting result"))}).join(""):'<p class="mut">None on record.</p>')
++'<h3 style="margin-top:16px">Billing</h3>'+rw("Outstanding balance",naira(owed))
++'<p style="margin-top:30px">Discharging doctor: ______________________ &nbsp; Date: ____________</p>')}
+load();render();
+</script>
+</body>
+</html>
